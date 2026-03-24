@@ -1,0 +1,33 @@
+export const metadata = {
+  slug: "graphql-quando-conviene",
+  title: "GraphQL: quando conviene davvero e quando REST resta la scelta giusta",
+  excerpt: "Un confronto pratico tra GraphQL e REST basato su casi d'uso reali, non su slogan.",
+  category: "API",
+  eyebrow: "Query Layer",
+  tags: ["GraphQL", "REST", "API"],
+  coverImage: "/blog/postgresql-performance-cover.svg",
+  relatedCourses: [
+    "graphql-fondamentale",
+    "graphql-apollo-react",
+    "rest-api-design-best-practices",
+  ],
+  readTime: "7 min",
+  publishedAt: "2026-03-09",
+  featured: false,
+};
+
+# GraphQL: quando conviene davvero
+
+GraphQL non sostituisce automaticamente REST. E uno strato potente quando hai esigenze precise di composizione dei dati e front-end complessi.
+
+## Quando aiuta molto
+
+- frontend con viste ricche e variabili
+- piu client che consumano gli stessi dati
+- bisogno di query mirate
+
+<CourseCallout slug="graphql-fondamentale" />
+
+## Quando no
+
+Se il dominio e semplice e i flussi sono lineari, REST puo restare una scelta piu chiara e piu economica da mantenere.

@@ -1,0 +1,61 @@
+export const metadata = {
+  slug: "react-hooks-patterns",
+  title: "React Hooks: pattern utili per componenti puliti e scalabili",
+  excerpt: "Un approccio pratico a useState, useEffect, custom hook e separazione della logica in codebase React reali.",
+  category: "React",
+  eyebrow: "State Patterns",
+  tags: ["Hooks", "State", "Components"],
+  coverImage: "/blog/react-server-components-cover.svg",
+  relatedCourses: [
+    "react-fondamentale",
+    "react-hooks-completo",
+    "react-state-management",
+  ],
+  readTime: "7 min",
+  publishedAt: "2026-03-24",
+  featured: true,
+};
+
+# React Hooks: pattern utili per componenti puliti e scalabili
+
+I hook hanno reso React molto piu espressivo, ma non automaticamente piu ordinato. Il salto di qualita arriva quando usi gli hook per separare responsabilita, non per accumulare logica dentro un unico componente.
+
+## Il problema piu comune
+
+Molti componenti crescono cosi:
+
+- fetch dati
+- stato UI
+- form
+- filtri
+- side effect
+- business logic
+
+Tutto nello stesso file.
+
+## Pattern che funzionano davvero
+
+1. sposta la logica ripetuta in custom hook piccoli
+2. tieni i componenti focalizzati sul rendering
+3. usa `useEffect` solo quando serve davvero sincronizzare con l'esterno
+4. separa stato server e stato locale
+
+```tsx
+function useSearch(query: string) {
+  const normalized = query.trim().toLowerCase();
+
+  return (items: string[]) =>
+    items.filter((item) => item.toLowerCase().includes(normalized));
+}
+```
+
+## Quando il codice migliora sul serio
+
+Quando puoi leggere un componente e capire in pochi secondi:
+
+- cosa mostra
+- da dove arrivano i dati
+- quali interazioni gestisce
+- quali dettagli sono delegati a un hook
+
+> Un buon hook non e solo riutilizzabile. Rende anche il componente piu leggibile.

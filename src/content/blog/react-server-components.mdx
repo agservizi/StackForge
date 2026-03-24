@@ -1,0 +1,49 @@
+export const metadata = {
+  slug: "react-server-components",
+  title: "React Server Components: cosa cambia nel tuo workflow",
+  excerpt: "Un'analisi approfondita dei React Server Components e come impattano l'architettura delle applicazioni moderne.",
+  category: "React",
+  eyebrow: "Server UI",
+  tags: ["RSC", "Rendering", "Architecture"],
+  coverImage: "/blog/react-server-components-cover.svg",
+  relatedCourses: [
+    "nextjs-server-components-actions",
+    "nextjs-fondamentale",
+    "nextjs-fullstack-typescript",
+  ],
+  readTime: "6 min",
+  publishedAt: "2026-03-15",
+  featured: true,
+};
+
+# React Server Components
+
+I React Server Components cambiano il modo in cui pensiamo il rendering: non solo performance, ma anche confini piu chiari tra dati, UI e interattivita.
+
+## Il punto chiave
+
+Non tutto deve essere client-side.
+
+Portare parte della UI sul server significa:
+
+- meno JavaScript spedito al browser
+- fetch dati piu vicino alla fonte
+- composizione piu pulita tra shell server e interazione client
+
+## Workflow consigliato
+
+Usa componenti server per:
+
+- listing
+- layout
+- fetch iniziale
+
+Usa componenti client per:
+
+- form
+- stato locale
+- interazioni continue
+
+## Errore comune
+
+Provare a fare tutto in client "per comodita". Il risultato spesso e una UI piu pesante e una struttura meno chiara.

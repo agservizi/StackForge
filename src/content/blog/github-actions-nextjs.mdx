@@ -1,0 +1,47 @@
+export const metadata = {
+  slug: "github-actions-nextjs",
+  title: "GitHub Actions per progetti Next.js: lint, test e build senza attriti",
+  excerpt: "Una pipeline essenziale ma professionale per automatizzare quality check e build in progetti Next.js.",
+  category: "DevOps",
+  eyebrow: "CI Pipeline",
+  tags: ["CI/CD", "Next.js", "GitHub Actions"],
+  coverImage: "/blog/devops-frontend-cover.svg",
+  relatedCourses: [
+    "github-actions-cicd",
+    "nextjs-fondamentale",
+    "nextjs-seo-performance",
+  ],
+  readTime: "6 min",
+  publishedAt: "2026-03-08",
+  featured: false,
+};
+
+# GitHub Actions per progetti Next.js
+
+Una pipeline non deve essere gigantesca per essere utile. Spesso bastano pochi step ben scelti per alzare subito il livello di affidabilita del progetto.
+
+## Step minimi consigliati
+
+- install
+- lint
+- test
+- build
+
+```yml
+- run: npm ci
+- run: npm run lint
+- run: npm run build
+```
+
+## Perche conviene partire semplice
+
+Una pipeline piccola ma sempre eseguita e meglio di una pipeline enorme che nessuno mantiene.
+
+## Quando espanderla
+
+Puoi aggiungere dopo:
+
+- preview deploy
+- cache dipendenze
+- test su piu versioni Node
+- notifiche su fallimento

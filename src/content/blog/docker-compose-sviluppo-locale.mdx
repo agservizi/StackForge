@@ -1,0 +1,48 @@
+export const metadata = {
+  slug: "docker-compose-sviluppo-locale",
+  title: "Docker Compose per lo sviluppo locale: un ambiente coerente per team e progetti",
+  excerpt: "Come usare Docker Compose per standardizzare database, servizi e setup locale senza perdere velocita di sviluppo.",
+  category: "DevOps",
+  eyebrow: "Local Infra",
+  tags: ["Docker", "Compose", "Local Dev"],
+  coverImage: "/blog/devops-frontend-cover.svg",
+  relatedCourses: [
+    "docker-fondamentale",
+    "docker-compose-multi-container",
+    "nextjs-database-prisma",
+  ],
+  readTime: "7 min",
+  publishedAt: "2026-03-12",
+  featured: false,
+};
+
+# Docker Compose per lo sviluppo locale
+
+Quando un progetto cresce, il problema non e solo farlo girare sul tuo computer. E farlo girare in modo coerente anche sui computer degli altri.
+
+## Dove aiuta davvero
+
+- database locale uguale per tutti
+- servizi esterni riproducibili
+- setup iniziale piu rapido
+
+```yaml
+services:
+  db:
+    image: postgres:16
+    ports:
+      - "5432:5432"
+```
+
+## Beneficio reale
+
+Compose non rende tutto automaticamente semplice, ma riduce molto il classico "da me funziona".
+
+## Quando usarlo
+
+E particolarmente utile quando hai:
+
+- app + database
+- codebase full stack
+- onboarding di piu persone
+- ambienti dev che devono restare prevedibili

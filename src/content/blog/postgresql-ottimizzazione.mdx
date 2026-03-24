@@ -1,0 +1,34 @@
+export const metadata = {
+  slug: "postgresql-ottimizzazione",
+  title: "Ottimizzare PostgreSQL: Indici, Query e Performance",
+  excerpt: "Tecniche avanzate per migliorare le performance del database: indici compositi, EXPLAIN ANALYZE e query ottimizzate.",
+  category: "Database",
+  eyebrow: "Performance Lab",
+  tags: ["PostgreSQL", "Indexes", "Query Tuning"],
+  coverImage: "/blog/postgresql-performance-cover.svg",
+  relatedCourses: [
+    "postgresql-completo",
+    "prisma-orm-completo",
+    "nextjs-database-prisma",
+  ],
+  readTime: "9 min",
+  publishedAt: "2026-02-28",
+  featured: false,
+};
+
+# Ottimizzare PostgreSQL
+
+Le performance non si migliorano a intuito. Si osservano, si misurano e poi si interviene.
+
+## Da dove partire
+
+- query lente
+- indice mancante
+- fetch eccessivo
+- join non necessari
+
+## Strumento chiave
+
+`EXPLAIN ANALYZE` resta uno dei punti di partenza piu utili per capire dove si consuma tempo.
+
+> Prima di aggiungere complessita applicativa, controlla sempre se il collo di bottiglia e nel modo in cui stai interrogando il database.

@@ -1,0 +1,43 @@
+export const metadata = {
+  slug: "testing-react-interfacce",
+  title: "Testing React: test utili per interfacce che cambiano davvero",
+  excerpt: "Come scrivere test React che proteggono il comportamento reale dell'interfaccia invece di bloccarsi ai dettagli interni.",
+  category: "React",
+  eyebrow: "UI Confidence",
+  tags: ["Testing", "RTL", "Components"],
+  coverImage: "/blog/react-server-components-cover.svg",
+  relatedCourses: [
+    "react-testing-library",
+    "react-testing-library-completo",
+    "react-fondamentale",
+  ],
+  readTime: "7 min",
+  publishedAt: "2026-03-02",
+  featured: false,
+};
+
+# Testing React: test utili per interfacce che cambiano davvero
+
+I test frontend servono quando ti danno fiducia nel fare refactor, non quando ti costringono a riscriverli a ogni piccolo cambiamento del markup.
+
+## Buona regola
+
+Testa il comportamento osservabile:
+
+- cosa vede l'utente
+- cosa puo cliccare
+- cosa cambia dopo un'azione
+
+## Cosa evitare
+
+- test troppo legati alla struttura interna
+- assert su dettagli non importanti
+- snapshot enormi difficili da capire
+
+## Obiettivo corretto
+
+Un buon test React dovrebbe dirti:
+
+- il flusso funziona ancora
+- l'interazione critica e salva
+- puoi cambiare implementazione senza rompere tutto

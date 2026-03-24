@@ -1,0 +1,42 @@
+export const metadata = {
+  slug: "nextjs-app-router",
+  title: "Next.js App Router: Routing Avanzato e Layout Annidati",
+  excerpt: "Esplora le funzionalita avanzate del nuovo App Router: route groups, parallel routes e intercepting routes.",
+  category: "Next.js",
+  eyebrow: "Routing System",
+  tags: ["App Router", "Layouts", "RSC"],
+  coverImage: "/blog/nextjs-app-router-cover.svg",
+  relatedCourses: [
+    "nextjs-fondamentale",
+    "nextjs-server-components-actions",
+    "nextjs-seo-performance",
+  ],
+  readTime: "10 min",
+  publishedAt: "2026-03-10",
+  featured: false,
+};
+
+# Next.js App Router
+
+L'App Router e molto piu di un cambio di cartelle. E un modello mentale diverso per strutturare applicazioni grandi.
+
+## Cosa rende potente questa architettura
+
+- layout annidati
+- segmenti condivisi
+- loading e error boundaries locali
+- rendering server-first
+
+## Quando brilla davvero
+
+Quando l'app non e una landing, ma un prodotto: dashboard, aree protette, pannelli admin, documentation hubs.
+
+```tsx
+app/
+  (marketing)/
+  (app)/
+  dashboard/
+  settings/
+```
+
+Questa struttura aiuta a separare chiaramente i contesti senza duplicare layout inutilmente.

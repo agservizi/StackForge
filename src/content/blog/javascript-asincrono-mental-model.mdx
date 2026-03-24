@@ -1,0 +1,38 @@
+export const metadata = {
+  slug: "javascript-asincrono-mental-model",
+  title: "JavaScript asincrono: il mental model che evita molta confusione",
+  excerpt: "Promise, async/await, eventi e flussi concorrenti spiegati con un approccio orientato a UI e API reali.",
+  category: "JavaScript",
+  eyebrow: "Async Flow",
+  tags: ["JavaScript", "Async", "Promises"],
+  coverImage: "/blog/typescript-2026-cover.svg",
+  relatedCourses: [
+    "javascript-asincrono-promise",
+    "javascript-fondamentale",
+    "javascript-web-api-avanzate",
+  ],
+  readTime: "8 min",
+  publishedAt: "2026-03-19",
+  featured: true,
+};
+
+# JavaScript asincrono
+
+Gran parte della confusione su JavaScript non nasce dalla sintassi, ma dal modo in cui immagini il flusso del codice. Se il mental model e sbagliato, anche `async/await` sembra magico.
+
+## Tre concetti da fissare
+
+- una promise rappresenta un valore futuro
+- `await` sospende quel blocco, non tutto il runtime
+- piu operazioni asincrone possono convivere e completarsi in tempi diversi
+
+<CourseCallout slug="javascript-asincrono-promise" />
+
+## Quando diventa concreto
+
+Questo conta davvero in:
+
+- fetch API
+- form async
+- UI con loading state
+- workflow multi-step

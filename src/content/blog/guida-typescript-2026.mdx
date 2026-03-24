@@ -1,0 +1,48 @@
+export const metadata = {
+  slug: "guida-typescript-2026",
+  title: "TypeScript nel 2026: Guida Completa per Sviluppatori",
+  excerpt: "Scopri tutte le novita di TypeScript, dai tipi avanzati ai decoratori, con esempi pratici per progetti reali.",
+  category: "TypeScript",
+  eyebrow: "Typing Strategy",
+  tags: ["Generics", "Tooling", "DX"],
+  coverImage: "/blog/typescript-2026-cover.svg",
+  relatedCourses: [
+    "typescript-fondamentale",
+    "typescript-tipi-avanzati-generics",
+    "typescript-configurazione-tooling",
+  ],
+  readTime: "8 min",
+  publishedAt: "2026-03-20",
+  featured: true,
+};
+
+# TypeScript nel 2026
+
+TypeScript non e piu solo "JavaScript con i tipi". Nel 2026 e diventato il linguaggio operativo di una grande parte del frontend e del backend moderno.
+
+## Perche conta ancora di piu
+
+- riduce errori banali in codebase grandi
+- rende le API interne piu leggibili
+- migliora editor, refactor e collaborazione
+
+## Pattern che fanno davvero la differenza
+
+Quando una codebase cresce, il valore non sta nel tipizzare tutto in modo ossessivo, ma nel tipizzare bene i confini:
+
+```ts
+type ApiResponse<T> =
+  | { ok: true; data: T }
+  | { ok: false; error: string };
+```
+
+Questo tipo di modellazione evita branch ambigui e rende il codice piu facile da manutenere.
+
+## Cosa studiare adesso
+
+1. union e discriminated unions
+2. utility types
+3. generics applicati a hook, fetcher e componenti
+4. inferenza nei form e nelle API
+
+> Il salto vero non e "sapere TypeScript", ma pensare in termini di contratti e flussi sicuri.

@@ -1,0 +1,48 @@
+export const metadata = {
+  slug: "prisma-fullstack-patterns",
+  title: "Prisma in progetti full stack: pattern utili tra schema, query e API",
+  excerpt: "Schema chiari, query sostenibili e integrazione pulita con route handler e applicazioni Next.js.",
+  category: "Database",
+  eyebrow: "Data Layer",
+  tags: ["Prisma", "API", "Schema"],
+  coverImage: "/blog/postgresql-performance-cover.svg",
+  relatedCourses: [
+    "prisma-orm-completo",
+    "nextjs-database-prisma",
+    "postgresql-completo",
+  ],
+  readTime: "8 min",
+  publishedAt: "2026-03-18",
+  featured: false,
+};
+
+# Prisma in progetti full stack
+
+Prisma accelera molto lo sviluppo, ma il vantaggio vero arriva quando lo usi come strato dati ben progettato, non come scorciatoia per scrivere query senza pensarci.
+
+## Tre aree da curare
+
+- schema leggibile e stabile
+- query compatte e mirate
+- confini chiari tra accesso dati e route API
+
+## Un pattern semplice ma utile
+
+```ts
+export async function getPublishedPosts() {
+  return prisma.post.findMany({
+    where: { published: true },
+    orderBy: { createdAt: "desc" },
+  });
+}
+```
+
+Invece di spargere query in ogni route, conviene centralizzare operazioni ricorrenti.
+
+## Perche aiuta
+
+- riduce duplicazione
+- facilita i test
+- rende piu semplice cambiare schema o comportamento
+
+> Prisma da il meglio quando il modello dati e pensato bene prima di crescere.

@@ -1,0 +1,50 @@
+export const metadata = {
+  slug: "nextjs-autenticazione-produzione",
+  title: "Next.js autenticazione in produzione: sessioni, middleware e sicurezza",
+  excerpt: "Cosa serve davvero per portare auth in produzione con Next.js: sessioni affidabili, middleware e gestione edge case.",
+  category: "Next.js",
+  eyebrow: "Auth Flow",
+  tags: ["Auth", "Middleware", "Security"],
+  coverImage: "/blog/nextjs-app-router-cover.svg",
+  relatedCourses: [
+    "nextjs-autenticazione",
+    "nextjs-fullstack-typescript",
+    "nextjs-fondamentale",
+  ],
+  readTime: "9 min",
+  publishedAt: "2026-03-22",
+  featured: false,
+};
+
+# Next.js autenticazione in produzione
+
+Fare login in locale e avere un sistema di autenticazione affidabile in produzione sono due cose diverse. In mezzo ci sono secret, cookie, redirect, middleware e coerenza tra ambienti.
+
+## Cosa non deve mancare
+
+- gestione robusta delle sessioni
+- controlli di accesso lato route e lato UI
+- secret coerenti tra ambienti
+- fallback chiari per errori e utenti non autenticati
+
+## Middleware: potente ma da usare con criterio
+
+Il middleware e ottimo per bloccare subito le aree protette, ma non deve contenere troppa logica applicativa.
+
+```ts
+export const config = {
+  matcher: ["/dashboard/:path*", "/admin/:path*"],
+};
+```
+
+Meglio usarlo come guardia iniziale e lasciare alle route o ai componenti server la logica piu dettagliata.
+
+## Il vero test
+
+Un sistema auth e pronto quando regge bene:
+
+- refresh pagina
+- scadenza sessione
+- logout da un altro tab
+- redirect post-login
+- differenze tra localhost e produzione
