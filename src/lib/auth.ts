@@ -5,6 +5,13 @@ import Google from "next-auth/providers/google";
 import { db } from "@/lib/db";
 import bcrypt from "bcryptjs";
 
+const isProduction = process.env.NODE_ENV === "production";
+const authSecret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET;
+
+if (isProduction && !authSecret) {
+  throw new Error("Missing AUTH_SECRET in production");
+}
+
 const providers = [];
 
 if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
@@ -38,8 +45,8 @@ providers.push(
       const email = credentials.email as string;
       const password = credentials.password as string;
 
-      // Demo mode: prefer real seeded DB user when available
-      if (email === "demo@stackforge.dev" && password === "demo1234") {
+      // Demo mode is local-only. Production must authenticate against a real user store.
+      if (!isProduction && email === "demo@stackforge.dev" && password === "demo1234") {
         try {
           const demoUser = await db.user.findUnique({ where: { email } });
           if (demoUser) {
@@ -87,7 +94,7 @@ providers.push(
 );
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
-  secret: process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET ?? "stackforge-dev-secret",
+  secret: authSecret ?? "stackforge-dev-secret",
   pages: {
     signIn: "/login",
     newUser: "/register",
